@@ -98,7 +98,6 @@ async function populateTrucks(count = 10) {
     const truckNumber = generateTruckNumber();
     const model = randomElement(truckModels);
     const distance = Math.floor(Math.random() * 100000 + 5000);
-    const fuelExpenses = Math.floor(Math.random() * 50000 + 1000);
     const status = randomElement(['Active', 'Active', 'Active', 'Maintenance']); // Mostly active
 
     try {
@@ -106,7 +105,6 @@ async function populateTrucks(count = 10) {
         truck_number: truckNumber,
         model: model,
         distance: distance,
-        fuel_expenses: fuelExpenses,
         status: status
       });
 

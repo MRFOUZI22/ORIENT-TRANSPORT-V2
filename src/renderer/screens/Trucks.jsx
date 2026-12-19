@@ -928,10 +928,6 @@ function Trucks() {
                   <p className="text-gray-900">{viewingTruck.distance || 0}</p>
                 </div>
                 <div>
-                  <label className="text-gray-700 font-medium text-sm">Fuel Expenses</label>
-                  <p className="text-gray-900">{viewingTruck.fuel_expenses || 0}</p>
-                </div>
-                <div>
                   <label className="text-gray-700 font-medium text-sm">Status</label>
                   <span className={`inline-block px-3 py-1 rounded-xl text-xs font-semibold capitalize ml-2 ${
                     viewingTruck.status === 'Active' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'

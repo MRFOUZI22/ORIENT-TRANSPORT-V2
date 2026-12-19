@@ -327,21 +327,6 @@ app.whenReady().then(() => {
   ipcMain.handle('db:getOperatingExpensesByType', (event, expenseTypeId) => getOperatingExpensesByType(expenseTypeId));
   ipcMain.handle('db:getOperatingExpensesByTruck', (event, truckId) => getOperatingExpensesByTruck(truckId));
 
-  // Set up IPC handlers for fuel expenses operations
-  const {
-    getFuelExpenses,
-    getFuelExpenseById,
-    addFuelExpense,
-    updateFuelExpense,
-    deleteFuelExpense
-  } = require('./db/fuelExpenses');
-
-  ipcMain.handle('db:getFuelExpenses', () => getFuelExpenses());
-  ipcMain.handle('db:getFuelExpenseById', (event, id) => getFuelExpenseById(id));
-  ipcMain.handle('db:addFuelExpense', (event, expenseData) => addFuelExpense(expenseData));
-  ipcMain.handle('db:updateFuelExpense', (event, id, expenseData) => updateFuelExpense(id, expenseData));
-  ipcMain.handle('db:deleteFuelExpense', (event, id) => deleteFuelExpense(id));
-
   // Set up IPC handlers for tire status operations
   const {
     getTireStatuses,

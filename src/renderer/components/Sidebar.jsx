@@ -226,28 +226,6 @@ function Sidebar({ onToggle }) {
           </NavLink>
 
           <NavLink 
-            to="/fuel-expenses" 
-            className={({ isActive }) => 
-              `flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all duration-200 hover:bg-gray-100 hover:shadow-sm active:scale-95 ${
-                isActive ? 'bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 shadow-sm border border-blue-200' : 'text-gray-700 hover:text-gray-900'
-              }`
-            }
-            title="Fuel Expenses" 
-            aria-label="Fuel Expenses"
-          >
-            <span className="flex items-center justify-center" aria-hidden>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 22V4C4 3.44772 4.44772 3 5 3H14C14.5523 3 15 3.44772 15 4V22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                <path d="M2 22H22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                <path d="M8 9H11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                <path d="M15 11H17C18.1046 11 19 11.8954 19 13V18C19 19.1046 19.8954 20 21 20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                <path d="M19 8L21 10V13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </span>
-            <span className={`text-sm font-medium ${isCollapsed ? 'hidden' : ''}`}>Fuel Expenses</span>
-          </NavLink>
-
-          <NavLink 
             to="/tire-status" 
             className={({ isActive }) => 
               `flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all duration-200 hover:bg-gray-100 hover:shadow-sm active:scale-95 ${

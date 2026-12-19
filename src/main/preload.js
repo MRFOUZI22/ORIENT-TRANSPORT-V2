@@ -69,13 +69,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
   getOperatingExpensesByType: (expenseTypeId) => ipcRenderer.invoke('db:getOperatingExpensesByType', expenseTypeId),
   getOperatingExpensesByTruck: (truckId) => ipcRenderer.invoke('db:getOperatingExpensesByTruck', truckId),
 
-  // FuelExpenses methods
-  getFuelExpenses: () => ipcRenderer.invoke('db:getFuelExpenses'),
-  getFuelExpenseById: (id) => ipcRenderer.invoke('db:getFuelExpenseById', id),
-  addFuelExpense: (expenseData) => ipcRenderer.invoke('db:addFuelExpense', expenseData),
-  updateFuelExpense: (id, expenseData) => ipcRenderer.invoke('db:updateFuelExpense', id, expenseData),
-  deleteFuelExpense: (id) => ipcRenderer.invoke('db:deleteFuelExpense', id),
-
   // TireStatus methods
   getTireStatuses: () => ipcRenderer.invoke('db:getTireStatuses'),
   getTireStatusById: (id) => ipcRenderer.invoke('db:getTireStatusById', id),

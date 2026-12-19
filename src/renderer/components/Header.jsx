@@ -30,7 +30,6 @@ function Header() {
   // Check if we're on the expenses page
   const isExpensesPage = location.pathname === '/expanses';
   const isOperatingExpensesPage = location.pathname === '/operating-expenses';
-  const isFuelExpensesPage = location.pathname === '/fuel-expenses';
   const isTireStatusPage = location.pathname === '/tire-status';
   const isWeeklyMissionsPage = location.pathname === '/weekly-missions';
   const isMissionsPage = location.pathname === '/missions';
@@ -56,15 +55,6 @@ function Header() {
       console.log('Dispatching operating expenses search event:', query); // Debug log
       const searchEvent = new CustomEvent('operatingExpensesSearch', { 
         detail: { searchTerm: query } 
-      });
-      window.dispatchEvent(searchEvent);
-    }
-
-    // If on fuel expenses page, trigger search event for fuel expenses component
-    if (isFuelExpensesPage) {
-      console.log('Dispatching fuel expenses search event:', query); // Debug log
-      const searchEvent = new CustomEvent('fuelExpensesSearch', {
-        detail: { searchTerm: query }
       });
       window.dispatchEvent(searchEvent);
     }
@@ -205,7 +195,6 @@ function Header() {
             placeholder={
       isExpensesPage ? "Search by task name..." : 
       isOperatingExpensesPage ? "Search by expense type..." : 
-      isFuelExpensesPage ? "Search by payment type or truck..." :
       isTireStatusPage ? "Search by tire, truck or note..." :
       isWeeklyMissionsPage ? "Search by driver or truck..." :
       isMissionsPage ? "Search by task code or name..." :

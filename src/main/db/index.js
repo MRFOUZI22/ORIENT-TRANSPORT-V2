@@ -13,7 +13,6 @@ const trailerFiles = require('./trailerFiles');
 const truckFiles = require('./truckFiles');
 const trailers = require('./trailers');
 const operatingExpenses = require('./operatingExpenses');
-const fuelExpenses = require('./fuelExpenses');
 const tireStatus = require('./tireStatus');
 const tireTypes = require('./tireTypes');
 
@@ -34,7 +33,6 @@ module.exports = {
   ...truckFiles,
   ...trailers,
   ...operatingExpenses,
-  ...fuelExpenses,
   ...tireStatus,
   ...tireTypes,
 };

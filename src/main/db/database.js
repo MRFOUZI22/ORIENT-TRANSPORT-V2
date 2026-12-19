@@ -479,43 +479,6 @@ function initDatabase() {
       console.error('Error creating TruckFiles table:', error);
     }
     
-    // Create FuelExpenses table if it doesn't exist
-    try {
-      const fuelExpensesTableCheck = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='FuelExpenses'").get();
-      if (!fuelExpensesTableCheck) {
-        console.log('Creating FuelExpenses table...');
-        db.exec(`
-          CREATE TABLE "FuelExpenses" (
-            "id" INTEGER NOT NULL,
-            "payment_type" TEXT NOT NULL,
-            "start_date" DATE NOT NULL,
-            "end_date" DATE NOT NULL,
-            "amount" REAL NOT NULL,
-            "mileage" REAL NOT NULL,
-            "fuel_quantity" REAL,
-            "note" TEXT,
-            "truck_id" INTEGER,
-            "created_at" DATETIME,
-            "updated_at" DATETIME,
-            PRIMARY KEY("id" AUTOINCREMENT),
-            FOREIGN KEY("truck_id") REFERENCES "Trucks"("id")
-          );
-        `);
-        console.log('FuelExpenses table created successfully');
-      } else {
-        // Migrate existing FuelExpenses table to add fuel_quantity if missing
-        const fuelExpensesInfo = db.prepare("PRAGMA table_info(FuelExpenses)").all();
-        const hasFuelQuantity = fuelExpensesInfo.some(col => col.name === 'fuel_quantity');
-        if (!hasFuelQuantity) {
-          console.log('Adding fuel_quantity column to FuelExpenses table...');
-          db.exec('ALTER TABLE FuelExpenses ADD COLUMN fuel_quantity REAL');
-          console.log('FuelExpenses fuel_quantity column added successfully');
-        }
-      }
-    } catch (error) {
-      console.error('Error creating/migrating FuelExpenses table:', error);
-    }
-
     // Create TireStatus table if it doesn't exist
     try {
       const tireStatusTableCheck = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='TireStatus'").get();
@@ -596,7 +559,6 @@ function initDatabase() {
           "truck_number" TEXT NOT NULL UNIQUE,
           "model" TEXT,
           "distance" REAL DEFAULT 0,
-          "fuel_expenses" REAL DEFAULT 0,
           "status" TEXT DEFAULT 'Active',
           "created_at" DATETIME,
           "updated_at" DATETIME,
@@ -748,19 +710,6 @@ function initDatabase() {
           PRIMARY KEY("id" AUTOINCREMENT)
         );
         
-        CREATE TABLE IF NOT EXISTS "FuelExpenses" (
-          "id" INTEGER NOT NULL,
-          "payment_type" TEXT NOT NULL,
-          "date" DATE NOT NULL,
-          "amount" REAL NOT NULL,
-          "mileage" REAL NOT NULL,
-          "truck_id" INTEGER,
-          "created_at" DATETIME,
-          "updated_at" DATETIME,
-          PRIMARY KEY("id" AUTOINCREMENT),
-          FOREIGN KEY("truck_id") REFERENCES "Trucks"("id")
-        );
-
         CREATE TABLE IF NOT EXISTS "TireStatus" (
           "id" INTEGER NOT NULL,
           "date" DATE NOT NULL,
@@ -797,9 +746,6 @@ function initDatabase() {
         }
         if (!columnNames.includes('distance')) {
           db.exec("ALTER TABLE Trucks ADD COLUMN distance REAL DEFAULT 0");
-        }
-        if (!columnNames.includes('fuel_expenses')) {
-          db.exec("ALTER TABLE Trucks ADD COLUMN fuel_expenses REAL DEFAULT 0");
         }
         if (!columnNames.includes('status')) {
           db.exec("ALTER TABLE Trucks ADD COLUMN status TEXT DEFAULT 'Active'");

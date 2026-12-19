@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../utils/AuthContext';
 import { getTrucks } from '../models/Truck';
-import { FaArrowLeft, FaTruck, FaGasPump, FaTachometerAlt, FaCalendarAlt } from 'react-icons/fa';
+import { FaArrowLeft, FaTruck, FaTachometerAlt, FaCalendarAlt } from 'react-icons/fa';
 
 function TruckDetails() {
   const { id } = useParams();
@@ -144,13 +144,6 @@ function TruckDetails() {
                     <dt className="text-xs font-medium text-gray-500">Distance Traveled</dt>
                   </div>
                   <dd className="mt-1 text-sm text-gray-900">{truck.distance || 0} km</dd>
-                </div>
-                <div className="bg-gray-50 px-4 py-3 rounded-lg">
-                  <div className="flex items-center">
-                    <FaGasPump className="h-4 w-4 text-gray-400 mr-2" />
-                    <dt className="text-xs font-medium text-gray-500">Fuel Expenses</dt>
-                  </div>
-                  <dd className="mt-1 text-sm text-gray-900">${truck.fuel_expenses || 0}</dd>
                 </div>
                 <div className="bg-gray-50 px-4 py-3 rounded-lg">
                   <div className="flex items-center">

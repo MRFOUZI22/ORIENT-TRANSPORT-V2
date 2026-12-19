@@ -15,7 +15,6 @@ import WeeklyMissionDetail from './screens/WeeklyMissionDetail';
 import Expanses from './screens/Expanses';
 import Trailers from './screens/Trailers';
 import OperatingExpenses from './screens/OperatingExpenses';
-import FuelExpenses from './screens/FuelExpenses';
 import TireStatus from './screens/TireStatus';
 import { AuthContext } from './utils/AuthContext';
 import TrialInfoModal from './components/TrialInfoModal';
@@ -253,7 +252,6 @@ function App() {
             <Route path="expanses" element={<Expanses />} />
             <Route path="trailers" element={<Trailers />} />
             <Route path="operating-expenses" element={<OperatingExpenses />} />
-            <Route path="fuel-expenses" element={<FuelExpenses />} />
             <Route path="tire-status" element={<TireStatus />} />
           </Route>
         </Routes>
