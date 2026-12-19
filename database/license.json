@@ -1,0 +1,14 @@
+{
+  "deviceId": "db9a0733b2e8857d9dd17d0bf4f69b50ceaa12535324ee1046919c31735b8a56",
+  "firstLaunchAt": 1787494863768,
+  "firstLaunchIp": "10.56.244.228",
+  "trialStartedAt": 1787494863768,
+  "activatedAt": 1787495015968,
+  "activationCode": "eyJkZXZpY2VJZCI6ImRiOWEwNzMzYjJlODg1N2Q5ZGQxN2QwYmY0ZjY5YjUwY2VhYTEyNTM1MzI0ZWUxMDQ2OTE5YzMxNzM1YjhhNTYiLCJpc3N1ZWRBdCI6MTc4NzQ5NTAwOTI3NX0=.wjXbjzNqSTF68hSTK8XLrHtlPXCQcA7R4hxdIapMjrG4F4FSu48/qcU2/C0xlPFOJ+uN+vwY5r02U0jvszdE3zNIHLShFtKqxlFqYKs3Nvl0cvsXDcaSZLV0WrUzJ99XJdkdHxURkdfC0cbEW9/AlJl3q3RJFD6mYQTxiLUIz5nN6XUzJU8C6rFaMWEnmIHAzF3js9QSeufG0vdCKc+kubdTgopTyvL0uVoeCI1GnPjdTaG9YzkN+loie6cjIaNX+fL5hBbFJHnXhOavafr4BnsjQcOVUUCAQcaeAiBNqYJyEUb7nZSoqjfQ27Uy8nq9CrHrtIiQmoHuBizD9BmW+Q==",
+  "activationPayload": {
+    "deviceId": "db9a0733b2e8857d9dd17d0bf4f69b50ceaa12535324ee1046919c31735b8a56",
+    "issuedAt": 1787495009275
+  },
+  "deviceMismatch": true,
+  "lastIp": "0.0.0.0"
+}
